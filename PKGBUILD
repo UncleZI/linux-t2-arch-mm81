@@ -10,7 +10,7 @@
 
 pkgbase=linux-t2-mm81
 pkgver=7.3.6.arch1
-pkgrel=6
+pkgrel=7
 pkgdesc='Linux kernel for T2 Mac Mini 2018 (macmini8,1)'
 url='https://github.com/archlinux/linux'
 arch=(
@@ -29,7 +29,7 @@ options=(
 )
 _srcname=linux-${pkgver%.*}
 _srctag=v${pkgver%.*}-${pkgver##*.}
-T2_PATCH_HASH=95b8856109fc2cae8df0f34384aea25cfeac5dea
+T2_PATCH_HASH=210dd28b751eb389c55e25689aa042d3b6d992f9
 source=(
   https://cdn.kernel.org/pub/linux/kernel/v${pkgver%%.*}.x/${_srcname}.tar.{xz,sign}
   $url/releases/download/$_srctag/linux-$_srctag.patch.zst{,.sig}
@@ -45,13 +45,13 @@ sha256sums=('8183d475a76a0faffa92d6cd500af421f589dfd0300a0f1060bb875e11d45723'
             'SKIP'
             'e76df8ca615ad71eb9cc214b8293202287a4efb1136098972a832d2ce72a02bf'
             'SKIP'
-            '9e15324702807973ebbacc86e7481eb04ccf09def3426e392af0aead84c96f64')
+            '53208961ee1baa970d3e1e6e6f079be34da965176512572c1c2cada7cd7af07f')
 sha256sums_x86_64=('3478af24984303c85552231e1e643a6de707d7fa72eee5d29c0f6c037eff5d21')
 b2sums=('78da05b71d4fb975d759e7e9f74917531fc06b0740cdf9eab69b1d7b838d6a0cc19a087a629bb41eb4ae77f9ca745cd309e4d90911e4b74347016a059b3fac02'
         'SKIP'
         '5ca895061b555f0561546525f1ab213fe27c1ba7e6a0bbe0f4c6bc7b135db707bd8162d47d107bf2ec862a09b34f970a3b151c6267540d3b20366e102e3421e7'
         'SKIP'
-        '06b1dafe0f935e5b57473cd33bd63ff5bad3db088678543d91774a2f9f440672ffc7c546dc597391943d8416351e058bdf3e333010e92050fa21dba0c29f9680')
+        '7634e384d45e18be5d6e81408b82909a8db81f2db504dcad58e57f6b950297887b9a3611c055d54f3ecadc9813dc1310000b78f0c9b8c8a55c2d12aac26f172b')
 b2sums_x86_64=('1f373a3d4167bf8d0c7b6476fcb4724910a92487c8720be15659defe1bec7c061ac4f3b1d3a27bf9aced93e42b987800929b2c77c74da22d1f1095a06da796e1')
 
 export KBUILD_BUILD_TIMESTAMP="$(date -Ru${SOURCE_DATE_EPOCH:+d @$SOURCE_DATE_EPOCH})"
