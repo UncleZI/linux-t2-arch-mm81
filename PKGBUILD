@@ -9,7 +9,7 @@
 # re-enabled manually (T2BCE_*, APPLETB_*, BT_HCIBCM4377, macsmc_hwmon).
 
 pkgbase=linux-t2-mm81
-pkgver=7.3.7.arch1
+pkgver=7.3.8.arch1
 pkgrel=1
 pkgdesc='Linux kernel for T2 Mac Mini 2018 (macmini8,1)'
 url='https://github.com/archlinux/linux'
@@ -41,15 +41,15 @@ validpgpkeys=(
   647F28654894E3BD457199BE38DBBDC86092693E  # Greg Kroah-Hartman
   83BC8889351B5DEBBB68416EB8AC08600F108CDF  # Jan Alexander Steffens (heftig)
 )
-sha256sums=('c4cbb90c12f90d59e49320b9ab0b5e7b7de0c15dd56ede5bc0c81ba16b30e59d'
+sha256sums=('92e118f37ec9971bb20f91144cc5907fac4af7899f60109681ce2462e0e22eec'
             'SKIP'
-            '23037457924ee72147064f56db027d8d59ad5a5717bf8579fe4b264d81531a51'
+            'a0ec177eb3a93f03227724b7a509f2aa91f78ed25cbfa24f0758b0b8fc927133'
             'SKIP'
             '53208961ee1baa970d3e1e6e6f079be34da965176512572c1c2cada7cd7af07f')
 sha256sums_x86_64=('3478af24984303c85552231e1e643a6de707d7fa72eee5d29c0f6c037eff5d21')
-b2sums=('3a1e78505f93384354c0e0561b88e46dbbb92e35d0a0187a65c385324a5c3491363dbba9fd7bf4f95a12e8b878fbdd74fbc216f1b461a1f4c1df516edd597efd'
+b2sums=('5873e9fbacb6f5e5e8fbea280bd0372bc3b4dfd532716ec64910fda23191e7890e9b63e7da2eb9349211e3bf8f7e33a55f5385c6febd389a78b49498e00971ad'
         'SKIP'
-        '5fd182a189e7b6874b5c94c6f2f1ad4a60fa09ccf83e8de4066ffcb6b32526943b4814018eb5c66f5a6b383c34615cea2edac25ea678e1dad13131f629c77fe8'
+        '3e04101dd7f3cd9f5d50f70a7d719e06be1e01e8d581c588198d43295297f4eb20ac34971860bb85515aa6169f24ecc27314debff79e3e8b15bc1c07f4de9798'
         'SKIP'
         '7634e384d45e18be5d6e81408b82909a8db81f2db504dcad58e57f6b950297887b9a3611c055d54f3ecadc9813dc1310000b78f0c9b8c8a55c2d12aac26f172b')
 b2sums_x86_64=('1f373a3d4167bf8d0c7b6476fcb4724910a92487c8720be15659defe1bec7c061ac4f3b1d3a27bf9aced93e42b987800929b2c77c74da22d1f1095a06da796e1')
