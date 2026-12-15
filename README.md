@@ -6,7 +6,7 @@ Minimalist Arch Linux kernel package tailored specifically for **Mac mini 2018 (
 
 - Based on the official Arch Linux kernel (`linux`) with patches from [t2linux/linux-t2-patches](https://github.com/t2linux/linux-t2-patches).
 - Trimmed kernel configuration (`localmodconfig`) built exclusively for `macmini8,1` hardware — laptop-specific drivers (Touch Bar, batteries, trackpads, discrete mobile GPUs) and `-docs` package are stripped out for significantly faster compile times.
-- Includes essential T2 and Mac mini modules (`T2BCE_*`, `MACSMC_*`, `BT_HCIBCM4377`, `BRCMFMAC`, `TIGON3`, `AQTION`).
+- Includes essential T2 and Mac mini modules (`T2BCE_*`, `MACSMC_*` (excluding `MACSMC_POWER`), `BT_HCIBCM4377`, `BRCMFMAC`, `TIGON3`, `AQTION`).
 
 ## Installation
 

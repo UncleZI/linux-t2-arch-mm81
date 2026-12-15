@@ -64,7 +64,7 @@ prepare() {
   echo "-$pkgrel" > localversion.20-pkgrel
 
   t2linux_patches=$(ls $srcdir/patches | grep -e \.patch$)
-  mv $srcdir/patches/*.patch $srcdir/
+  cp $srcdir/patches/*.patch $srcdir/
   local src
   for src in "${source[@]}" $t2linux_patches; do
     src="${src%%::*}"
