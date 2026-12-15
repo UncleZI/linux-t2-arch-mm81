@@ -6,7 +6,7 @@
 #
 # Custom build for Mac Mini 2018 (macmini8,1).
 # Uses a trimmed config from localmodconfig, with T2-critical modules
-# re-enabled manually (T2BCE_*, APPLETB_*, BT_HCIBCM4377, macsmc_hwmon).
+# re-enabled manually (T2BCE_*, BT_HCIBCM4377, macsmc_hwmon).
 
 pkgbase=linux-t2-mm81
 pkgver=7.3.8.arch1
