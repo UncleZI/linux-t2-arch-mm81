@@ -46,13 +46,13 @@ sha256sums=('92e118f37ec9971bb20f91144cc5907fac4af7899f60109681ce2462e0e22eec'
             'a0ec177eb3a93f03227724b7a509f2aa91f78ed25cbfa24f0758b0b8fc927133'
             'SKIP'
             '21cff0b22fa0efe6207bc508d3fe6b84ecb09b23c66f5119db69833bcc498d7c')
-sha256sums_x86_64=('3478af24984303c85552231e1e643a6de707d7fa72eee5d29c0f6c037eff5d21')
+sha256sums_x86_64=('cb740ff2caee191154cac2b6a098d097d210d2747d5b6e4dc6f775e6b41c5141')
 b2sums=('5873e9fbacb6f5e5e8fbea280bd0372bc3b4dfd532716ec64910fda23191e7890e9b63e7da2eb9349211e3bf8f7e33a55f5385c6febd389a78b49498e00971ad'
         'SKIP'
         '3e04101dd7f3cd9f5d50f70a7d719e06be1e01e8d581c588198d43295297f4eb20ac34971860bb85515aa6169f24ecc27314debff79e3e8b15bc1c07f4de9798'
         'SKIP'
         '95c028652b617ee4329743d26698a52ea79dbc163dd4d0d4cd5df49cded7fd639d3c110ebaad9ccb80a65f2c155e54fd1f322d1c517f787b58bc352c4f984691')
-b2sums_x86_64=('1f373a3d4167bf8d0c7b6476fcb4724910a92487c8720be15659defe1bec7c061ac4f3b1d3a27bf9aced93e42b987800929b2c77c74da22d1f1095a06da796e1')
+b2sums_x86_64=('e73c43c905cc142669f8c24a1dfe1b6be09b637e7020db7e78768c431646a95294bdd5adc92c642f4d353d436791a5501e85a26df6e99f0ce06f4b3e6d215486')
 
 export KBUILD_BUILD_TIMESTAMP="$(date -Ru${SOURCE_DATE_EPOCH:+d @$SOURCE_DATE_EPOCH})"
 
@@ -82,6 +82,19 @@ prepare() {
   echo "Setting config..."
   cp ../config.$CARCH .config
   cat $srcdir/patches/extra_config >> .config
+  ./scripts/config --disable DRM_APPLETBDRM \
+                 --disable HID_APPLETB_BL \
+                 --disable HID_APPLETB_KBD \
+                 --disable LEDS_MACSMC \
+                 --disable DRM_XE \
+                 --disable KVM_AMD \
+                 --disable MACSMC_POWER \
+                 --disable ACPI_BATTERY \
+                 --disable ACPI_DOCK \
+                 --disable AMD_IOMMU \
+                 --disable APPLE_GMUX \
+                 --disable DEBUG_INFO_DWARF5 \
+                 --enable DEBUG_INFO_DWARF_TOOLCHAIN_DEFAULT
   make olddefconfig
   diff -u ../config.$CARCH .config || :
 
