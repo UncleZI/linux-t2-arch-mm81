@@ -9,8 +9,8 @@
 # re-enabled manually (T2BCE_*, BT_HCIBCM4377, macsmc_hwmon).
 
 pkgbase=linux-t2-mm81
-pkgver=7.3.9.arch1
-pkgrel=3
+pkgver=7.3.10.arch1
+pkgrel=1
 pkgdesc='Linux kernel for T2 Mac Mini 2018 (macmini8,1)'
 url='https://github.com/archlinux/linux'
 arch=(
@@ -29,7 +29,7 @@ options=(
 )
 _srcname=linux-${pkgver%.*}
 _srctag=v${pkgver%.*}-${pkgver##*.}
-T2_PATCH_HASH=733469015c5038c2dec2ad2169ddd986c3e60e0b
+T2_PATCH_HASH=d9862ab15f87bb80ae0aad2b753847109a737e29
 source=(
   https://cdn.kernel.org/pub/linux/kernel/v${pkgver%%.*}.x/${_srcname}.tar.{xz,sign}
   $url/releases/download/$_srctag/linux-$_srctag.patch.zst{,.sig}
@@ -41,17 +41,17 @@ validpgpkeys=(
   647F28654894E3BD457199BE38DBBDC86092693E  # Greg Kroah-Hartman
   83BC8889351B5DEBBB68416EB8AC08600F108CDF  # Jan Alexander Steffens (heftig)
 )
-sha256sums=('0b4e36affa68dcfe85fee4575e1760060fbf5d47b1794d63f9509c1a5dcc34ae'
+sha256sums=('42d0e97a7573f377b98f372b69a71c4e7551c9694937917134f076d4961030a1'
             'SKIP'
-            'c9cf57a470d6a2bd2151929e0f74e78364629221f567ee61b957f12134d64b2e'
+            '5ef4ab6dbfb48dcf58a43f61c560d94b2c6ad3358aa200bcadd90f9388141305'
             'SKIP'
-            '3753d6c645c9a35a300512f47e83b4809346768d454d29779133006a50b15c0f')
+            '266cce400a36fce6dd0c3c95da11ea24db813a9276934cd412ae95ca19d04090')
 sha256sums_x86_64=('cb740ff2caee191154cac2b6a098d097d210d2747d5b6e4dc6f775e6b41c5141')
-b2sums=('bbf6ef24a9c9b334dc8d2c8cbc58c804ba03a1dd925de5d8c23e9e7cc40d48496269da3b668b8e2be6d9ea92100d55e14c5feaa5ef81b4da6ff2cf6c9630a324'
+b2sums=('85a6e43a858680c26554ec38459a12e7d87baa6c0c2a8e91e3ea596ec0b5f763ef54812702cb25b5f46284c5060f5e3c927068c974d8fdf0c2ccac9b55033b68'
         'SKIP'
-        '541e2ef4fc3da2365a6b4cd5dbf920116abc17b33d0eeb6278d9f7068b47e3e3e0c96cca992a8a2dea364fa886a370ba87c117aa401838a7a7842a322c5969a3'
+        'a3380946d2ac58f5c272a4599522505c74bdf5c0e5040bd485bf4d0affe111a5d31ff9dc19e35b7becda12e6b680e37b8d5f49b1642b358de8749c1c89b38aae'
         'SKIP'
-        '2dd65132398bd6f93032ecdd871b879be24ca29faa12bb5d244e44e66fa2b1b7ffde9ea4540f0208ad71a38b1bc34d2cb549535f1533706588fc0ff3cde12495')
+        '3e32acd40872531dd8997e18fad447aa54633d3f04448622e736c4754d60fff4a9ec3a6e0d1c7994370df862563e0c58b40e23c1a77686bf4c9c159a798d6b73')
 b2sums_x86_64=('e73c43c905cc142669f8c24a1dfe1b6be09b637e7020db7e78768c431646a95294bdd5adc92c642f4d353d436791a5501e85a26df6e99f0ce06f4b3e6d215486')
 
 export KBUILD_BUILD_TIMESTAMP="$(date -Ru${SOURCE_DATE_EPOCH:+d @$SOURCE_DATE_EPOCH})"
