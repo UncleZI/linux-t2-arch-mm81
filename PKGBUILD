@@ -75,7 +75,7 @@ prepare() {
     src="${src##*/}"
     src="${src%.zst}"
     [[ $src = *.patch ]] || continue
-    [[ $src = [45][0-9][0-9][0-9]-*.patch ]] && continue
+    [[ $src = [245][0-9][0-9][0-9]-*.patch ]] && continue
     if patch -Np1 --dry-run -R < "../$src" >/dev/null 2>&1; then
       echo "Skipping already applied patch ${src##*/}..."
       continue
