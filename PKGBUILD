@@ -10,7 +10,7 @@
 
 pkgbase=linux-t2-mm81
 pkgver=7.3.11.arch1
-pkgrel=2
+pkgrel=4
 pkgdesc='Linux kernel for T2 Mac Mini 2018 (macmini8,1)'
 url='https://github.com/archlinux/linux'
 arch=(
@@ -29,7 +29,11 @@ options=(
 )
 _srcname=linux-${pkgver%.*}
 _srctag=v${pkgver%.*}-${pkgver##*.}
-T2_PATCH_HASH=eebdce56615f4e5644cb18fb0bee8a01291b0b36
+SERIES=$(echo "$VER" | cut -d. -f1,2)
+T2_PATCH_HASH=22505fa81ffce84eb6c065ac5ea85847463655f3
+if [ -z "$T2_PATCH_HASH" ]; then
+        T2_PATCH_HASH=$(git ls-remote https://github.com/t2linux/linux-t2-patches refs/heads/main | cut -d$'\t' -f1)
+fi
 source=(
   https://cdn.kernel.org/pub/linux/kernel/v${pkgver%%.*}.x/${_srcname}.tar.{xz,sign}
   $url/releases/download/$_srctag/linux-$_srctag.patch.zst{,.sig}
@@ -45,13 +49,13 @@ sha256sums=('8113b22d40f3b971283e134e5c666b3ad7f3874d9c1e9bbc0356ca3ff6cfc65e'
             'SKIP'
             '14785d889ab2fca72ad3ecb28ea4b6ffb8bce42f9b7bc58a4d6b27c245c98887'
             'SKIP'
-            'a3f85ffa7b9d535ad43fa243f7e8bcde8e85d33cc9f20888196fd66c9841001b')
+            '6d0a362f1d9b2ba7d1490c85263d926db8d05ae632e628df203de0a0e684190d')
 sha256sums_x86_64=('cb740ff2caee191154cac2b6a098d097d210d2747d5b6e4dc6f775e6b41c5141')
 b2sums=('6fa6e6d31484c33c51e5c3f3952231c9255efacf1e7bbc13dce380eb58f149b1be93a106b5aef7a98c1e7c9393f0b70631028a0118cf4c57d9636d0f22d26e7a'
         'SKIP'
         '35da2aadc36735e5895efeaecd5c34ae43c22e27a102613217f4ca323c0c00f2d5eb8b45ea27456596a43bfa9ef6611eefb4c54c8c5eb5004b81d6359df517ee'
         'SKIP'
-        'ddb1b1213f6185af0dcc557eff3fa3ae35933eb3defec07958a3650bbb80b6c671b266a5a4251af8a2791fa458401d011692ecc18fa6930c0cdc7171872f418d')
+        '57d20b4e231cc5ac3eae47f784649ac54646b98a3e11f88c289acf990def9f622e87e2449c673f99fad9e1ffcf04288d5210b28dafd3e8641ff89ce0088043ff')
 b2sums_x86_64=('e73c43c905cc142669f8c24a1dfe1b6be09b637e7020db7e78768c431646a95294bdd5adc92c642f4d353d436791a5501e85a26df6e99f0ce06f4b3e6d215486')
 
 export KBUILD_BUILD_TIMESTAMP="$(date -Ru${SOURCE_DATE_EPOCH:+d @$SOURCE_DATE_EPOCH})"
@@ -74,64 +78,6 @@ prepare() {
     [[ $src = [45][0-9][0-9][0-9]-*.patch ]] && continue
     if patch -Np1 --dry-run -R < "../$src" >/dev/null 2>&1; then
       echo "Skipping already applied patch ${src##*/}..."
-      continue
-    fi
-    if [[ $src = 3001-treewide-Add-backend-for-macsmc.patch ]]; then
-      patch -Np1 < "../$src" || true
-      if [[ -f drivers/soc/apple/macsmc-rtkit.c.rej ]]; then
-        python3 -c '
-import re, sys
-p = "drivers/soc/apple/macsmc-rtkit.c"
-s = open(p).read()
-pat = re.compile(
-    r"static void apple_smc_rtkit_shutdown\(void \*data\)\n"
-    r"\{\n"
-    r"\tstruct apple_smc \*smc = data;\n\n"
-    r"\t/\* Shut down SMC firmware, if it'\''s not completely wedged \*/\n"
-    r"\tif \(apple_rtkit_is_running\(smc->rtk\)\)\n"
-    r"\t\tapple_rtkit_quiesce\(smc->rtk\);\n"
-    r"\}\n\n"
-    r"static void apple_smc_disable_notifications\(void \*data\)\n"
-    r"\{\n"
-    r"\tstruct apple_smc \*smc = data;\n\n"
-    r"\tapple_smc_write_flag\(smc, SMC_KEY\(NTAP\), false\);\n"
-    r"\}\n\n"
-    r"static int apple_smc_probe\(struct platform_device \*pdev\)\n"
-    r"\{\n"
-    r"\tstruct device \*dev = &pdev->dev;\n"
-    r"\tstruct apple_smc \*smc;\n"
-    r"\t__be32 count;\n"
-    r"\tint ret;\n\n"
-    r"(\tsmc = devm_kzalloc[^\n]+\n)"
-    r"\tif \(!smc\)\n"
-    r"\t\treturn -ENOMEM;\n\n"
-    r"\tmutex_init\(&smc->mutex\);\n"
-)
-repl = (
-    "static void apple_smc_rtkit_shutdown(void *data)\n"
-    "{\n"
-    "\tstruct apple_smc_rtkit *smc = data;\n\n"
-    "\t/* Shut down SMC firmware, if it'\''s not completely wedged */\n"
-    "\tif (apple_rtkit_is_running(smc->rtk))\n"
-    "\t\tapple_rtkit_quiesce(smc->rtk);\n"
-    "}\n\n"
-    "static int apple_smc_rtkit_probe(struct platform_device *pdev)\n"
-    "{\n"
-    "\tstruct device *dev = &pdev->dev;\n"
-    "\tstruct apple_smc_rtkit *smc;\n"
-    "\tconst u8 flag = 1;\n"
-    "\tint ret;\n\n"
-    r"\1"
-    "\tif (!smc)\n"
-    "\t\treturn -ENOMEM;\n\n"
-)
-new_s, n = pat.subn(repl, s, count=1)
-if n != 1:
-    sys.exit("Failed to apply fallback hunk 14 to macsmc-rtkit.c")
-open(p, "w").write(new_s)
-'
-        rm -f drivers/soc/apple/macsmc-rtkit.c.rej
-      fi
       continue
     fi
     echo "Applying patch ${src##*/}..."

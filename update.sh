@@ -15,8 +15,11 @@ fi
 VER=$ARCH_VER
 OLD_VER=$(grep "^pkgver=" PKGBUILD | cut -d= -f2-)
 OLD_PKGREL=$(grep "^pkgrel=" PKGBUILD | cut -d= -f2-)
-
-T2_PATCH_HASH=$(git ls-remote https://github.com/t2linux/linux-t2-patches.git refs/heads/main | cut -d$'\t' -f1)
+SERIES=$(echo "$VER" | cut -d. -f1,2)
+T2_PATCH_HASH=$(git ls-remote https://github.com/t2linux/linux-t2-patches.git "refs/heads/$SERIES" | cut -d$'\t' -f1)
+if [ -z "$T2_PATCH_HASH" ]; then
+        T2_PATCH_HASH=$(git ls-remote https://github.com/t2linux/linux-t2-patches.git refs/heads/main | cut -d$'\t' -f1)
+fi
 OLD_T2_PATCH_HASH=$(grep "^T2_PATCH_HASH=" PKGBUILD | cut -d= -f2-)
 
 if [ "$OLD_VER" == "$VER" ]; then
