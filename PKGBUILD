@@ -71,8 +71,67 @@ prepare() {
     src="${src##*/}"
     src="${src%.zst}"
     [[ $src = *.patch ]] || continue
+    [[ $src = [45][0-9][0-9][0-9]-*.patch ]] && continue
     if patch -Np1 --dry-run -R < "../$src" >/dev/null 2>&1; then
       echo "Skipping already applied patch ${src##*/}..."
+      continue
+    fi
+    if [[ $src = 3001-treewide-Add-backend-for-macsmc.patch ]]; then
+      patch -Np1 < "../$src" || true
+      if [[ -f drivers/soc/apple/macsmc-rtkit.c.rej ]]; then
+        python3 -c '
+import re, sys
+p = "drivers/soc/apple/macsmc-rtkit.c"
+s = open(p).read()
+pat = re.compile(
+    r"static void apple_smc_rtkit_shutdown\(void \*data\)\n"
+    r"\{\n"
+    r"\tstruct apple_smc \*smc = data;\n\n"
+    r"\t/\* Shut down SMC firmware, if it'\''s not completely wedged \*/\n"
+    r"\tif \(apple_rtkit_is_running\(smc->rtk\)\)\n"
+    r"\t\tapple_rtkit_quiesce\(smc->rtk\);\n"
+    r"\}\n\n"
+    r"static void apple_smc_disable_notifications\(void \*data\)\n"
+    r"\{\n"
+    r"\tstruct apple_smc \*smc = data;\n\n"
+    r"\tapple_smc_write_flag\(smc, SMC_KEY\(NTAP\), false\);\n"
+    r"\}\n\n"
+    r"static int apple_smc_probe\(struct platform_device \*pdev\)\n"
+    r"\{\n"
+    r"\tstruct device \*dev = &pdev->dev;\n"
+    r"\tstruct apple_smc \*smc;\n"
+    r"\t__be32 count;\n"
+    r"\tint ret;\n\n"
+    r"(\tsmc = devm_kzalloc[^\n]+\n)"
+    r"\tif \(!smc\)\n"
+    r"\t\treturn -ENOMEM;\n\n"
+    r"\tmutex_init\(&smc->mutex\);\n"
+)
+repl = (
+    "static void apple_smc_rtkit_shutdown(void *data)\n"
+    "{\n"
+    "\tstruct apple_smc_rtkit *smc = data;\n\n"
+    "\t/* Shut down SMC firmware, if it'\''s not completely wedged */\n"
+    "\tif (apple_rtkit_is_running(smc->rtk))\n"
+    "\t\tapple_rtkit_quiesce(smc->rtk);\n"
+    "}\n\n"
+    "static int apple_smc_rtkit_probe(struct platform_device *pdev)\n"
+    "{\n"
+    "\tstruct device *dev = &pdev->dev;\n"
+    "\tstruct apple_smc_rtkit *smc;\n"
+    "\tconst u8 flag = 1;\n"
+    "\tint ret;\n\n"
+    r"\1"
+    "\tif (!smc)\n"
+    "\t\treturn -ENOMEM;\n\n"
+)
+new_s, n = pat.subn(repl, s, count=1)
+if n != 1:
+    sys.exit("Failed to apply fallback hunk 14 to macsmc-rtkit.c")
+open(p, "w").write(new_s)
+'
+        rm -f drivers/soc/apple/macsmc-rtkit.c.rej
+      fi
       continue
     fi
     echo "Applying patch ${src##*/}..."
